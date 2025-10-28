@@ -1,0 +1,11 @@
+import { Settings } from 'lucide-react';
+
+export default function SettingsPage() {
+  return (
+    <div className="bg-white rounded-lg border border-gray-200 p-8 text-center">
+      <Settings className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+      <h3 className="text-xl font-semibold text-gray-900 mb-2">Settings</h3>
+      <p className="text-gray-600">Application settings coming soon...</p>
+    </div>
+  );
+}
