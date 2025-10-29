@@ -5,6 +5,8 @@ export const CASE_TYPES = [
   'Corporate',
   'Real Estate',
   'Labor',
+  'Tax',
+  'Immigration',
 ];
 
 export const CASE_STATUS = {

@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Sidebar from '@/components/layout/Sidebar';
-import Header from '@/components/layout/Header';
-import MobileSidebar from '@/components/layout/MobileSidebar';
+import Sidebar from '@/app/components/layout/Sidebar';
+import Header from '@/app/components/layout/Header';
+import MobileSidebar from '@/app/components/layout/MobileSidebar';
 
 export default function DashboardLayout({ children }) {
   const router = useRouter();
@@ -22,7 +22,10 @@ export default function DashboardLayout({ children }) {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-indigo-600 border-t-transparent mx-auto"></div>
+          <p className="mt-4 text-gray-600 font-medium">Loading Dashboard...</p>
+        </div>
       </div>
     );
   }
@@ -34,7 +37,9 @@ export default function DashboardLayout({ children }) {
 
       <main className="flex-1 flex flex-col min-h-screen">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <div className="flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
+        <div className="flex-1 p-4 sm:p-6 lg:p-8 animate-fade-in">
+          {children}
+        </div>
       </main>
     </div>
   );

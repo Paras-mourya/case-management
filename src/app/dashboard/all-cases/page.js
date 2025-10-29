@@ -1,9 +1,9 @@
 'use client';
-import CaseStats from '@/components/cases/CaseStats';
-import CaseTable from '@/components/cases/CaseTable';
-import CaseCard from '@/components/cases/CaseCard';
-import SearchBar from '@/components/ui/SearchBar';
-import { useCases } from '@/hooks/useCases';
+import CaseStats from '@/app/components/cases/CaseStats';
+import CaseTable from '@/app/components/cases/CaseTable';
+import CaseCard from '@/app/components/cases/CaseCard';
+import SearchBar from '@/app/components/ui/SearchBar';
+import { useCases } from '@/app/hooks/useCases';
 
 export default function AllCasesPage() {
   const { filteredCases, searchQuery, setSearchQuery } = useCases();
@@ -29,7 +29,7 @@ export default function AllCasesPage() {
             <CaseCard key={caseItem.id} caseData={caseItem} />
           ))
         ) : (
-          <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
+          <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
             <p className="text-gray-500">No cases found</p>
           </div>
         )}

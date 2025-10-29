@@ -29,21 +29,22 @@ export default function MobileSidebar({ isOpen, setIsOpen }) {
   return (
     <div className="lg:hidden fixed inset-0 z-50">
       <div
-        className="absolute inset-0 bg-black bg-opacity-50"
+        className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm"
         onClick={() => setIsOpen(false)}
       />
-      <aside className="absolute left-0 top-0 bottom-0 w-64 bg-white shadow-xl">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+      <aside className="absolute left-0 top-0 bottom-0 w-72 bg-gradient-to-b from-gray-900 to-gray-800 shadow-2xl animate-slide-in">
+        <div className="p-6 border-b border-gray-700 flex items-center justify-between bg-gradient-to-r from-indigo-600/20 to-purple-600/20">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
               <FileText className="w-6 h-6 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900">
-              Case Manager
-            </span>
+            <span className="text-xl font-bold text-white">Case Manager</span>
           </div>
-          <button onClick={() => setIsOpen(false)}>
-            <X className="w-6 h-6 text-gray-600" />
+          <button
+            onClick={() => setIsOpen(false)}
+            className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <X className="w-6 h-6 text-gray-400" />
           </button>
         </div>
 
@@ -56,10 +57,10 @@ export default function MobileSidebar({ isOpen, setIsOpen }) {
               <button
                 key={item.path}
                 onClick={() => handleNavigation(item.path)}
-                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-600'
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                    : 'text-gray-300 hover:bg-gray-800'
                 }`}
               >
                 <Icon className="w-5 h-5" />
@@ -69,10 +70,10 @@ export default function MobileSidebar({ isOpen, setIsOpen }) {
           })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700 bg-gray-800/50">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+            className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition-all"
           >
             <LogOut className="w-5 h-5" />
             <span className="font-medium">Logout</span>

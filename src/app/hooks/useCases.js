@@ -1,5 +1,5 @@
 'use client';
-import { useCaseContext } from '@/context/CaseContext';
+import { useCaseContext } from '@/app/context/CaseContext';
 
 export const useCases = () => {
   return useCaseContext();
