@@ -1,5 +1,5 @@
 'use client';
-import { formatDate, getStatusColor } from '@/lib/utils';
+import { formatDate, getStatusColor } from '../../lib/utils';
 import { Eye, Edit, Trash2 } from 'lucide-react';
 
 export default function CaseTable({ cases }) {

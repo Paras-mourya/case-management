@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCaseContext } from '@/context/CaseContext';
-import { CASE_TYPES } from '@/lib/constants';
+import { useCaseContext } from '../../context/CaseContext';
+import { CASE_TYPES } from '../../lib/constants';
 import { Save, X, Sparkles } from 'lucide-react';
 
 export default function CaseForm() {

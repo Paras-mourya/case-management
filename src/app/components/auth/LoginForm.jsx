@@ -127,7 +127,7 @@ export default function LoginForm() {
 
         {/* Footer */}
         <p className="text-center text-sm text-gray-500 mt-6">
-          Don't have an account?{' '}
+         have an account?{' '}
           <a href="#" className="text-indigo-600 hover:text-indigo-700 font-semibold">
             Sign up
           </a>

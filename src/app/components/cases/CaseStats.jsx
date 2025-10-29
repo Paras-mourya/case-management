@@ -1,5 +1,5 @@
 'use client';
-import { useCaseContext } from '@/app/context/CaseContext';
+import { useCaseContext } from '../../context/CaseContext';
 import { TrendingUp, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function CaseStats() {

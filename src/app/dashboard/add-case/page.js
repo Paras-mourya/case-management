@@ -1,5 +1,5 @@
 'use client';
-import CaseForm from '@/components/cases/CaseForm';
+import CaseForm from '../../components/cases/CaseForm';
 
 export default function AddCasePage() {
   return (

@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Sidebar from '@/app/components/layout/Sidebar';
-import Header from '@/app/components/layout/Header';
-import MobileSidebar from '@/app/components/layout/MobileSidebar';
+import Sidebar from '../components/layout/Sidebar';
+import Header from '../components/layout/Header';
+import MobileSidebar from '../components/layout/MobileSidebar';
+import { CaseProvider } from '../context/CaseContext'; // ✅ import
 
 export default function DashboardLayout({ children }) {
   const router = useRouter();
@@ -30,17 +31,20 @@ export default function DashboardLayout({ children }) {
     );
   }
 
+  // ✅ WRAP the dashboard in CaseProvider
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <Sidebar />
-      <MobileSidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+    <CaseProvider>
+      <div className="min-h-screen bg-gray-50 flex">
+        <Sidebar />
+        <MobileSidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
 
-      <main className="flex-1 flex flex-col min-h-screen">
-        <Header onMenuClick={() => setSidebarOpen(true)} />
-        <div className="flex-1 p-4 sm:p-6 lg:p-8 animate-fade-in">
-          {children}
-        </div>
-      </main>
-    </div>
+        <main className="flex-1 flex flex-col min-h-screen">
+          <Header onMenuClick={() => setSidebarOpen(true)} />
+          <div className="flex-1 p-4 sm:p-6 lg:p-8 animate-fade-in">
+            {children}
+          </div>
+        </main>
+      </div>
+    </CaseProvider>
   );
 }

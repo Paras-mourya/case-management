@@ -1,6 +1,6 @@
 'use client';
 import { Calendar, User, FileText, ChevronRight } from 'lucide-react';
-import { formatDate, getStatusColor } from '@/lib/utils';
+import { formatDate, getStatusColor } from '../../lib/utils';
 
 export default function CaseCard({ caseData }) {
   return (

@@ -1,10 +1,10 @@
 'use client';
-import CaseStats from '@/app/components/cases/CaseStats';
-import CaseTable from '@/app/components/cases/CaseTable';
-import CaseCard from '@/app/components/cases/CaseCard';
-import SearchBar from '@/app/components/ui/SearchBar';
-import { useCases } from '@/app/hooks/useCases';
+import CaseStats from '../../components/cases/CaseStats';
+import CaseTable from '../../components/cases/CaseTable';
+import CaseCard from '../../components/cases/CaseCard';
+import SearchBar from '../../components/ui/SearchBar';
 
+import { useCases } from '../../hooks/useCases';
 export default function AllCasesPage() {
   const { filteredCases, searchQuery, setSearchQuery } = useCases();
 
